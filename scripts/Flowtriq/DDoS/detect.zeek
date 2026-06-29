@@ -49,9 +49,9 @@ function mark_alerted(src: addr, attack_type: string)
 # Reset all counters on a timer aligned to the measurement window.
 event reset_counters()
     {
-    syn_counts = table();
-    udp_counts = table();
-    icmp_counts = table();
+    delete syn_counts;
+    delete udp_counts;
+    delete icmp_counts;
 
     schedule measurement_window { reset_counters() };
     }

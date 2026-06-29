@@ -95,7 +95,7 @@ Other Zeek scripts can subscribe to the detection event for custom logic:
 Requirements
 ------------
 
-- Zeek 5.0 or later
+- Zeek 5.2 or later
 - Network access from the Zeek sensor to the Flowtriq webhook endpoint
 
 License
