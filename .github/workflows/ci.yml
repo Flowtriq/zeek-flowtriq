@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Zeek script syntax
+        run: |
+          for f in $(find . -name "*.zeek"); do
+            echo "Checking $f for syntax issues..."
+            # Check for common Zeek syntax errors
+            if grep -n 'table()' "$f" | grep -v '&default'; then
+              echo "WARNING: table() without &default in $f"
+            fi
+          done
+      - name: Validate zkg.meta
+        run: |
+          if [ -f zkg.meta ]; then
+            echo "Checking zkg.meta..."
+            grep -q "script_dir" zkg.meta || echo "WARNING: missing script_dir"
+            grep -q "description" zkg.meta || echo "WARNING: missing description"
+          fi

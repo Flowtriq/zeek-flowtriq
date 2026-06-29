@@ -101,4 +101,4 @@ Requirements
 License
 -------
 
-BSD 3-Clause. See ``LICENSE`` for details.
+MIT. See ``LICENSE`` for details.
