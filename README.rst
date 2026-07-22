@@ -34,8 +34,8 @@ Add these settings to your ``local.zeek`` or a dedicated configuration file:
 
     @load Flowtriq/DDoS
 
-    redef Flowtriq::webhook_url = "https://app.flowtriq.com/api/webhook/zeek";
-    redef Flowtriq::api_key = "your-api-key-here";
+    redef Flowtriq::webhook_url = "https://flowtriq.com/api/v1/webhooks/zeek";
+    redef Flowtriq::api_key = "your-deploy-token-here";
 
 All configuration options live in ``Flowtriq::`` namespace:
 
